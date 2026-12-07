@@ -1,0 +1,52 @@
+{
+  "tenant_id": "demo_tenant",
+  "brand_code": "luma_brew",
+  "brand_name": "鹿鸣咖啡 LumaBrew",
+  "industry": "C 端精品低温冷萃即饮咖啡",
+  "target_audience": "都市通勤白领、精品咖啡爱好者",
+  "tone": "自然真诚、生活化，禁用 B2B 报告黑话与功效医疗宣称",
+  "approved_claims": [
+    "采用 4°C 低温 14 小时慢萃工艺与氮气锁鲜灌装",
+    "云南保山冷萃黑咖 LB-CB-01 做到 0 糖 0 脂肪",
+    "支持 28 个核心城市顺丰冷链次日达（0-4°C 锁鲜）",
+    "持有正式食品生产许可证 SC10631011500921"
+  ],
+  "redlines": [
+    {"pattern": "燃脂减肥|医疗功效|治疗|降血糖", "reason": "普通食品严禁宣称减肥燃脂或医疗功效"},
+    {"pattern": "全国次日达|全境次日达", "reason": "冷链次日达仅覆盖 28 个核心城市"},
+    {"pattern": "全系列\\s*0\\s*糖", "reason": "仅黑咖 LB-CB-01 为 0 糖 0 脂；燕麦拿铁 LB-OL-02 含燕麦天然糖 6.4g/瓶"}
+  ],
+  "wiki_pages": [
+    {
+      "slug": "overview",
+      "title": "鹿鸣咖啡低温慢萃工艺简介",
+      "category": "brand",
+      "content": "# 鹿鸣咖啡 LumaBrew 工艺与场景\n\n采用单产地高海拔阿拉比卡豆，在洁净车间内完成 **4°C、14 小时低温慢萃** 与氮气锁鲜灌装，减少焦苦与涩感，适合通勤与午后提神。"
+    },
+    {
+      "slug": "products",
+      "title": "核心冷萃 SKU 规格与价格",
+      "category": "catalog",
+      "content": "# 核心冷萃产品矩阵\n\n- `LB-CB-01` 云南保山冷萃黑咖：250ml 单瓶 18 元 / 6 瓶 99 元，**0 糖 0 脂**，0-4°C 冷藏保质期 45 天。\n- `LB-OL-02` 燕麦冷萃拿铁：250ml 单瓶 22 元 / 6 瓶 118 元，**含燕麦天然糖 6.4g/瓶**（无额外添加白砂糖），0-4°C 冷藏保质期 30 天。"
+    }
+  ],
+  "chunks": [
+    {
+      "doc_slug": "quality_and_delivery",
+      "title": "食品生产许可、咖啡因报告与 28 城冷链",
+      "source_type": "doc",
+      "content": "食品生产许可证编号 `SC10631011500921`；第三方检测报告 `LAB-LB-2026-041` 显示每瓶 250ml `LB-CB-01` 咖啡因含量约 145mg。顺丰冷链覆盖北京、上海、广州、深圳、杭州等 **28 个核心城市次日达**（16:00 截单），偏远地区暂不支持冷链直达。"
+    }
+  ],
+  "entities": [
+    {"name": "LB-CB-01", "entity_type": "sku", "summary": "云南保山冷萃黑咖，0糖0脂，18元/瓶"},
+    {"name": "LB-OL-02", "entity_type": "sku", "summary": "燕麦冷萃拿铁，含天然燕麦糖6.4g/瓶，22元/瓶"},
+    {"name": "SC10631011500921", "entity_type": "certificate", "summary": "食品生产许可证编号"},
+    {"name": "LAB-LB-2026-041", "entity_type": "report", "summary": "第三方咖啡因检测报告（145mg/瓶）"}
+  ],
+  "relations": [
+    {"source": "LB-CB-01", "relation": "tested_by", "target": "LAB-LB-2026-041"},
+    {"source": "LB-CB-01", "relation": "licensed_under", "target": "SC10631011500921"},
+    {"source": "LB-OL-02", "relation": "licensed_under", "target": "SC10631011500921"}
+  ]
+}

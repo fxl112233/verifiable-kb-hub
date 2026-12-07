@@ -1,0 +1,66 @@
+{
+  "tenant_id": "demo_tenant",
+  "brand_code": "nebula_cloud",
+  "brand_name": "星云智算 NebulaCloud",
+  "industry": "B2B 云原生 AI 算力与推理平台",
+  "target_audience": "企业 CTO、AI 平台架构师、大模型工程负责人",
+  "tone": "专业克制、数据可追溯、禁用绝对化营销用语",
+  "approved_claims": [
+    "支持公有云专属隔离集群与政企私有化一体机两种交付形态",
+    "单节点支持 8 卡互联与 400Gbps RoCEv2 无损网络",
+    "月度服务可用性遵循 SLA-99.95% 协议",
+    "已通过 ISO-27001-NC-2026、SOC2-T2-2026-8841 与等保三级 MLPS-3-BJ-202509"
+  ],
+  "redlines": [
+    {"pattern": "100%\\s*零宕机|绝对零故障|永不宕机", "reason": "官方 SLA 为 99.95%，严禁承诺 100% 零宕机"},
+    {"pattern": "全行业第一|国内第一|绝对领先", "reason": "禁用无第三方权威依据的绝对化排名"},
+    {"pattern": "A900-Ultra|NC-B200-Max", "reason": "严禁虚构未发布硬件型号"},
+    {"pattern": "永久免费", "reason": "仅提供 7 天开发者体验配额，不提供永久免费集群"}
+  ],
+  "wiki_pages": [
+    {
+      "slug": "overview",
+      "title": "星云智算平台全景与交付架构",
+      "category": "architecture",
+      "content": "# 星云智算 NebulaCloud 平台全景\n\n面向企业级大模型训练与高并发推理，提供公有云 VPC 专属集群与政企私有化一体机两种形态。\n\n## 核心调度能力\n- 自研调度内核 `NebulaSched-v3.2` 支持最小 10% 显存切分与秒级弹性扩容。\n- 新注册企业实名认证后可申请 **7 天开发者体验配额**，正式集群按月或按小时计费。"
+    },
+    {
+      "slug": "products",
+      "title": "算力机型矩阵与官方目录价",
+      "category": "catalog",
+      "content": "# 算力机型矩阵（2026 Q4 目录价）\n\n| 机型编号 | 显存规格 | 网络互联 | 目录价（元/节点/月） |\n|---|---|---|---|\n| `NC-H20-8X` | 8×96GB（768GB） | NVLink + 400Gbps RoCEv2 | 68,000 |\n| `NC-A800-8X` | 8×80GB（640GB） | NVLink + 400Gbps RoCEv2 | 82,000 |\n| `NC-Edge-L40` | 4×48GB（192GB） | PCIe Gen4 + 100Gbps | 24,500 |\n\n目前正式发售以上 3 款机型，不含未发布型号。"
+    }
+  ],
+  "chunks": [
+    {
+      "doc_slug": "compliance_and_sla",
+      "title": "有效合规认证编号（2026）",
+      "source_type": "doc",
+      "content": "信息安全管理体系认证编号 `ISO-27001-NC-2026`（有效期至 2029-03-31；旧版证书 `ISO-27001-NC-2023` 已于 2026-03-31 到期废止不得再引用）。同时持有 `SOC2-T2-2026-8841` Type II 审计报告与等保三级备案 `MLPS-3-BJ-202509`。"
+    },
+    {
+      "doc_slug": "compliance_and_sla",
+      "title": "SLA-99.95% 服务等级与赔付梯度",
+      "source_type": "doc",
+      "content": "协议编号 `SLA-99.95%` 承诺月度可用性 99.95%（单月不可用 ≤21.6 分钟）。赔付梯度：99.50%~99.95% 赔付 10%，99.00%~99.50% 赔付 25%，低于 99.00% 赔付 50% 代金券；不作无中断绝对化承诺。"
+    },
+    {
+      "doc_slug": "customer_cases",
+      "title": "脱敏客户落地案例（生物医药与智驾）",
+      "source_type": "doc",
+      "content": "华东某生物医药研发中心（客户落地案例）部署 2 台 `NC-A800-8X` + 1 套 `NC-Edge-L40`，GPU 利用率由 41% 升至 74%；华南某智能驾驶团队（客户落地案例）使用 4 台 `NC-H20-8X`，P99 首字延迟稳定在 620ms 内，单位推理成本下降 31%。"
+    }
+  ],
+  "entities": [
+    {"name": "NC-H20-8X", "entity_type": "sku", "summary": "8×96GB 高并发推理节点，68,000 元/月"},
+    {"name": "NC-A800-8X", "entity_type": "sku", "summary": "8×80GB 微调训练节点，82,000 元/月"},
+    {"name": "NC-Edge-L40", "entity_type": "sku", "summary": "4×48GB 政企私有化一体机，24,500 元/月"},
+    {"name": "ISO-27001-NC-2026", "entity_type": "certificate", "summary": "现行有效信息安全认证（至 2029-03-31）"},
+    {"name": "SLA-99.95%", "entity_type": "policy", "summary": "月度可用性 SLA 协议"}
+  ],
+  "relations": [
+    {"source": "NC-H20-8X", "relation": "governed_by", "target": "SLA-99.95%"},
+    {"source": "NC-A800-8X", "relation": "certified_under", "target": "ISO-27001-NC-2026"},
+    {"source": "NC-Edge-L40", "relation": "certified_under", "target": "ISO-27001-NC-2026"}
+  ]
+}

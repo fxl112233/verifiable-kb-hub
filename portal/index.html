@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifiable KB Hub — Enterprise Knowledge Governance Portal</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>Verifiable KB Hub</h1>
+        <p class="subtitle">Multi-Tenant Wiki · Exact-ID Retrieval Guard · Wiki Agent · Incremental Sync · Read-Only MCP</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="ctrl-group">
+        <span>Brand</span>
+        <select id="brandSelect"></select>
+      </label>
+      <label class="ctrl-group">
+        <span>RBAC Role</span>
+        <select id="roleSelect">
+          <option value="demo-admin-token">admin (Full Governance)</option>
+          <option value="demo-editor-token">editor (Propose Draft / Sync)</option>
+          <option value="demo-viewer-token">viewer (Read-Only)</option>
+        </select>
+      </label>
+      <div class="pill" id="lintBadge">Readiness: --</div>
+      <div class="pill pill-mcp" title="Read-Only Streamable HTTP MCP Endpoint">MCP: POST /mcp</div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabBar">
+    <button class="tab active" data-tab="wiki">1. Wiki &amp; Revisions</button>
+    <button class="tab" data-tab="search">2. Retrieval Guard Debugger</button>
+    <button class="tab" data-tab="agent">3. Wiki Maintenance Agent &amp; Drafts</button>
+    <button class="tab" data-tab="sync">4. Incremental Sync &amp; Candidates</button>
+    <button class="tab" data-tab="graph">5. Entity Graph · Lint · Audit</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- Tab 1: Wiki & Revisions -->
+    <section class="panel active" id="tab-wiki">
+      <div class="grid-2-narrow">
+        <div class="card">
+          <div class="card-head">
+            <h2>Verified Wiki Pages</h2>
+            <span class="muted" id="wikiCount">0 pages</span>
+          </div>
+          <div id="wikiList" class="list-stack"></div>
+          <div class="divider"></div>
+          <h3>Brand Compliance Boundaries</h3>
+          <div id="brandBoundaries" class="mini-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="wikiTitle">Select a Wiki page</h2>
+              <span class="muted" id="wikiMeta"></span>
+            </div>
+            <div id="wikiExactIds" class="tag-row"></div>
+          </div>
+          <pre id="wikiContent" class="code-view"></pre>
+          <div class="divider"></div>
+          <h3>Immutable Revision History (Admin Rollback)</h3>
+          <div id="revisionList" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Retrieval Guard Debugger -->
+    <section class="panel" id="tab-search">
+      <div class="card">
+        <div class="card-head">
+          <h2>Exact-ID Anti-Misattribution Retrieval Guard</h2>
+          <div class="preset-row">
+            <button class="btn-chip" data-q="ISO-27001-NC-2023 合规证书有效吗">Test Deprecated ID (ISO-27001-NC-2023)</button>
+            <button class="btn-chip" data-q="ISO-27001-NC-2025 认证编号">Test Near-Miss ID (ISO-27001-NC-2025)</button>
+            <button class="btn-chip" data-q="SLA-99.95% 赔付梯度">Test Exact ID (SLA-99.95%)</button>
+            <button class="btn-chip" data-q="NC-H20-8X 目录价 显存">Test SKU (NC-H20-8X)</button>
+          </div>
+        </div>
+        <form id="searchForm" class="search-bar">
+          <input id="searchInput" type="text" placeholder="Enter query with SKU / Certificate / SLA ID..." required />
+          <button type="submit" class="btn-primary">Run Guarded Search</button>
+        </form>
+        <div id="searchWarnings" class="alert-stack"></div>
+        <div id="searchResults" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Wiki Maintenance Agent & Drafts -->
+    <section class="panel" id="tab-agent">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Conversational Wiki Maintenance Agent</h2>
+          <p class="muted">Agent reads current Wiki + guarded evidence, drafts a Markdown revision, checks compliance redlines, and stages a pending proposal — NEVER mutating live Wiki directly.</p>
+          <form id="draftForm" class="form-stack">
+            <label>
+              <span>Target Wiki Slug</span>
+              <input id="draftSlug" type="text" value="products" required />
+            </label>
+            <label>
+              <span>Maintenance Instruction</span>
+              <textarea id="draftInstruction" rows="4" placeholder="e.g. 补充说明：NC-H20-8X 集群已完成 400Gbps RoCEv2 固件升级，继续遵循 SLA-99.95% 协议。" required></textarea>
+            </label>
+            <button type="submit" class="btn-primary">Propose Wiki Draft (Editor / Admin)</button>
+          </form>
+          <div id="draftResult" class="mini-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Draft Approval Queue</h2>
+            <button id="refreshDraftsBtn" class="btn-ghost">Refresh</button>
+          </div>
+          <div id="draftList" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Incremental Sync & Candidates -->
+    <section class="panel" id="tab-sync">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Incremental Data-Source Connectors</h2>
+            <span class="muted">SHA-256 Content-Hash Dedup</span>
+          </div>
+          <div id="sourceList" class="list-stack"></div>
+          <div id="syncOutput" class="mini-box"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Pending Sync Candidates (Admin Gate)</h2>
+            <button id="refreshCandidatesBtn" class="btn-ghost">Refresh</button>
+          </div>
+          <div id="candidateList" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Entity Graph, Lint & Audit -->
+    <section class="panel" id="tab-graph">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Entity Graph &amp; Relations</h2>
+          <div id="entityList" class="tag-row"></div>
+          <div class="divider"></div>
+          <h3>Knowledge Triples</h3>
+          <div id="relationList" class="list-stack"></div>
+        </div>
+        <div class="card">
+          <h2>Knowledge Base Readiness Lint</h2>
+          <div id="lintDetails" class="list-stack"></div>
+          <div class="divider"></div>
+          <h3>Recent Governance Audit Logs</h3>
+          <div id="auditList" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
